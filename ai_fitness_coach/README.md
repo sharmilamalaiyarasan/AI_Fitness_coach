@@ -5,6 +5,16 @@
 </p>
 
 <p align="center">
+  <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
+  <a href="https://streamlit.io"><img src="https://img.shields.io/badge/Streamlit-1.25+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"></a>
+  <a href="https://opencv.org"><img src="https://img.shields.io/badge/OpenCV-4.8+-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"></a>
+  <a href="https://mediapipe.dev"><img src="https://img.shields.io/badge/MediaPipe-Tasks-00979D?style=for-the-badge&logo=google&logoColor=white" alt="MediaPipe"></a>
+  <a href="https://scikit-learn.org"><img src="https://img.shields.io/badge/Scikit--Learn-Random%20Forest-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-Learn"></a>
+  <a href="https://sqlite.org"><img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-FFD700?style=for-the-badge" alt="License"></a>
+</p>
+
+<p align="center">
   <a href="#-system-architecture"><strong>System Architecture</strong></a> •
   <a href="#-app-ui-previews"><strong>UI Previews</strong></a> •
   <a href="#-key-features"><strong>Key Features</strong></a> •
@@ -30,22 +40,28 @@ It uses a **Random Forest Classifier** trained directly on the Kaggle Yoga Postu
 The end-to-end data processing pipeline flows seamlessly from camera input to real-time feedback rendering:
 
 <p align="center">
-  <img src="ai_fitness_coach/assets/architecture_diagram.png" alt="System Architecture Diagram" width="80%" />
+  <img src="ai_fitness_coach/assets/architecture_diagram.png" alt="System Architecture Diagram" width="55%" />
 </p>
 
-### 🔄 Interactive Flow Diagram
+### 🔄 Interactive Pipeline Flowchart
 
 ```mermaid
 flowchart TD
-    A["👤 User Performs Exercise / Uploads Photo"] --> B["📷 Camera / Image Input"]
-    B --> C["⚡ OpenCV Frame Capture & Preprocessing"]
-    C --> D["🤖 MediaPipe PoseLandmarker (33 Keypoints)"]
-    D --> E["📐 Anatomical Feature Extraction (8 Joint Angles)"]
-    E --> F["🧠 Trained Random Forest Classifier (47 Pose Classes)"]
-    F --> G["🎯 Posture Score & Form Analysis Engine"]
-    G --> H["💬 Real-Time Directional Feedback & Rep Counter"]
-    H --> I["💻 Streamlit Interactive UI (30 FPS Stream)"]
-    I --> J["💾 SQLite Workout History & Analytics"]
+    classDef userStyle fill:#FDF2F2,stroke:#F87171,stroke-width:2px,color:#991B1B;
+    classDef camStyle fill:#FFFBEB,stroke:#FBBF24,stroke-width:2px,color:#92400E;
+    classDef cvStyle fill:#EEF2FF,stroke:#818CF8,stroke-width:2px,color:#3730A3;
+    classDef mlStyle fill:#F0FDF4,stroke:#4ADE80,stroke-width:2px,color:#166534;
+    classDef uiStyle fill:#FAF5FF,stroke:#C084FC,stroke-width:2px,color:#6B21A8;
+
+    A["👤 User Performs Exercise / Uploads Photo"] :::userStyle --> B["📷 Camera / Image Input"] :::camStyle
+    B --> C["⚡ OpenCV Frame Capture & Preprocessing"] :::cvStyle
+    C --> D["🤖 MediaPipe PoseLandmarker (33 Keypoints)"] :::cvStyle
+    D --> E["📐 Feature Extraction (8 Joint Angles)"] :::cvStyle
+    E --> F["🧠 Trained Random Forest Classifier (47 Pose Classes)"] :::mlStyle
+    F --> G["🎯 Posture Score & Form Analysis Engine"] :::mlStyle
+    G --> H["💬 Real-Time Directional Feedback & Rep Counter"] :::mlStyle
+    H --> I["💻 Streamlit Interactive UI (30 FPS Stream)"] :::uiStyle
+    I --> J["💾 SQLite Workout History & Analytics"] :::uiStyle
 ```
 
 ---
